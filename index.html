@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Báo cáo nhân viên - HR Manager</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- DataTables CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.dataTables.min.css"
+    />
+
+    <!-- CSS chính -->
+    <link rel="stylesheet" href="baitaplon.css" />
+  </head>
+
+  <body>
+    <!-- Thanh sidebar -->
+    <div class="sidebar">
+      <h2>HR Manager</h2>
+      <ul>
+        <li>
+          <a href="hieu.html"
+            ><i class="fa-solid fa-chart-line"></i> Dashboard</a
+          >
+        </li>
+        <li>
+          <a href="thanh.html"><i class="fa-solid fa-users"></i> Nhân viên</a>
+        </li>
+        <li>
+          <a href="dat.html"><i class="fa-solid fa-building"></i> Phòng ban</a>
+        </li>
+        <li>
+          <a href="hiep.html"
+            ><i class="fa-solid fa-clock"></i> Chấm công & Tính lương</a
+          >
+        </li>
+        <li class="active">
+          <a href="baitaplon.html"
+            ><i class="fa-solid fa-file-lines"></i> Báo cáo</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <!-- Phần nội dung chính -->
+    <div class="main-content">
+      <header>
+        <h1><i class="fa-solid fa-file-lines"></i> Báo cáo nhân viên</h1>
+        <div class="user-info">
+          <button id="darkToggle" class="button-dark">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <img src="https://i.pravatar.cc/150?img=11" alt="Admin" />
+          <span>Admin</span>
+          <!-- ✅ Sửa phần này: thêm id để JS nhận diện -->
+          <button id="logoutBtn" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="filters">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Tìm kiếm nhân viên..."
+          />
+          <select id="filterPhongBan">
+            <option value="">Lọc theo phòng ban</option>
+            <option value="IT">IT</option>
+            <option value="Kế Toán">Kế Toán</option>
+            <option value="Nhân Sự">Nhân Sự</option>
+          </select>
+          <select id="filterChucVu">
+            <option value="">Lọc theo chức vụ</option>
+            <option value="Nhân Viên">Nhân Viên</option>
+            <option value="Trưởng Phòng">Trưởng Phòng</option>
+          </select>
+        </div>
+
+        <table id="tableBaoCao" class="display nowrap" style="width: 100%">
+          <thead>
+            <tr>
+              <th>Mã NV</th>
+              <th>Họ Tên</th>
+              <th>Phòng Ban</th>
+              <th>Chức Vụ</th>
+              <th>Tuổi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NV01</td>
+              <td>Nguyễn Văn A</td>
+              <td>IT</td>
+              <td>Nhân Viên</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>NV02</td>
+              <td>Trần Thị B</td>
+              <td>Kế Toán</td>
+              <td>Trưởng Phòng</td>
+              <td>29</td>
+            </tr>
+            <tr>
+              <td>NV03</td>
+              <td>Lê Thị C</td>
+              <td>Nhân Sự</td>
+              <td>Nhân Viên</td>
+              <td>27</td>
+            </tr>
+            <tr>
+              <td>NV04</td>
+              <td>Bùi Văn D</td>
+              <td>IT</td>
+              <td>Nhân Viên</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <td>NV05</td>
+              <td>Phạm Thị E</td>
+              <td>Kế Toán</td>
+              <td>Trưởng Phòng</td>
+              <td>31</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- File JS riêng -->
+    <script src="baitaplon.js"></script>
+  </body>
+</html>

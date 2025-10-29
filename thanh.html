@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý nhân viên</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="thanh.css" />
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>HR Manager</h2>
+    <ul>
+      <li><a href="hieu.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li class="active"><a href="thanh.html"><i class="fa-solid fa-users"></i> Nhân viên</a></li>
+      <li><a href="dat.html"><i class="fa-solid fa-building"></i> Phòng ban</a></li>
+      <li><a href="hiep.html"><i class="fa-solid fa-clock"></i> Chấm công & Tính lương</a></li>
+      <li><a href="baitaplon.html"><i class="fa-solid fa-file"></i> Báo cáo</a></li>
+    </ul>
+  </div>
+  <!-- END SIDEBAR -->
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <header>
+      <h2><i class="fa-solid fa-users"></i> Quản lý nhân sự</h2>
+      <div class="user-info">
+        <button id="darkToggle" class="button-dark">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <img src="https://i.pravatar.cc/150?img=11" alt="Admin" />
+        <span>Admin</span>
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="nhanvien">
+      <div class="container">
+        <div class="page-header">
+          <h1>Quản lý nhân viên</h1>
+        </div>
+
+        <div class="content-wrapper">
+          <!-- FORM NHÂN VIÊN -->
+          <div class="form-section">
+            <h2>Thông tin nhân viên</h2>
+            <div id="notification" class="notification"></div>
+            <form id="employeeForm">
+              <div class="form-group">
+                <label for="employeeId">Mã nhân viên</label>
+                <input type="text" id="employeeId" required />
+              </div>
+              <div class="form-group">
+                <label for="fullName">Họ và tên</label>
+                <input type="text" id="fullName" required />
+              </div>
+              <div class="form-group">
+                <label for="age">Tuổi</label>
+                <input type="number" id="age" min="18" max="65" required />
+              </div>
+              <div class="form-group">
+                <label for="gender">Giới tính</label>
+                <select id="gender" required>
+                  <option value="">Chọn giới tính</option>
+                  <option value="Nam">Nam</option>
+                  <option value="Nữ">Nữ</option>
+                  <option value="Khác">Khác</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="department">Phòng ban</label>
+                <select id="department" required>
+                  <option value="">Chọn phòng ban</option>
+                  <option value="IT">IT</option>
+                  <option value="Kế toán">Kế toán</option>
+                  <option value="Nhân sự">Nhân sự</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Kinh doanh">Kinh doanh</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="position">Chức vụ</label>
+                <input type="text" id="position" required />
+              </div>
+              <div class="form-group">
+                <label for="salary">Lương (VND)</label>
+                <input type="number" id="salary" min="0" required />
+              </div>
+              <div class="action-buttons">
+                <button type="submit" class="btn btn-success">Thêm nhân viên</button>
+                <button type="button" id="updateBtn" class="btn btn-primary" style="display: none;">Cập nhật</button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary" style="display: none;">Hủy</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- DANH SÁCH NHÂN VIÊN -->
+          <div class="table-section">
+            <h2>Danh sách nhân viên</h2>
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Tìm kiếm nhân viên..." />
+              <button id="searchBtn" class="btn btn-primary">Tìm kiếm</button>
+            </div>
+            <table id="employeeTable">
+              <thead>
+                <tr>
+                  <th>Mã NV</th>
+                  <th>Họ tên</th>
+                  <th>Tuổi</th>
+                  <th>Giới tính</th>
+                  <th>Phòng ban</th>
+                  <th>Chức vụ</th>
+                  <th>Lương</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="employeeList"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="auth.js"></script>
+  <script src="thanh.js"></script>
+  </script>
+ </body>
+</html>

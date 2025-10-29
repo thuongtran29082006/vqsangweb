@@ -1,0 +1,270 @@
+/* RESET */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  font-family: "Poppins", sans-serif; 
+}
+
+body { 
+  display: flex; 
+  background: #f9f9f9; 
+  color: #333; 
+  transition: 0.3s; 
+}
+
+/* ==== SIDEBAR ==== */
+.sidebar {
+  width: 230px;
+  background: linear-gradient(180deg, #009688, #26a69a);
+  color: #fff;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 20px 0;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 700;
+  font-size: 20px;
+  color: #fff;
+}
+
+.sidebar ul {
+  list-style: none;
+  width: 100%;
+  padding: 0;
+}
+
+.sidebar li {
+  width: 100%;
+}
+
+.sidebar li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 25px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Hiệu ứng hover */
+.sidebar li a:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(5px);
+}
+
+/* Mục đang chọn (active) */
+.sidebar li.active a {
+  background: #f3f6fd;
+  color: #009688;
+  font-weight: 600;
+}
+
+/* Icon nếu bạn dùng font awesome */
+.sidebar li a i {
+  font-size: 18px;
+  width: 22px;
+  text-align: center;
+}
+
+/* ==== MAIN CONTENT ==== */
+.main-content { 
+  margin-left: 240px; 
+  width: calc(100% - 240px); 
+  min-height: 100vh; 
+  padding: 25px;
+  transition: all 0.3s;
+}
+
+/* ==== HEADER (chỉnh giống hiep.css gốc) ==== */
+header {
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(to right, #e0f7fa, #ffffff);
+  padding: 15px 30px; 
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h2 { 
+  font-size: 30px;
+  font-weight: 720;
+  color: #00695c;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 0;
+  text-shadow: 0px 0px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+header h2:hover {
+  transform: scale(1.05);
+  color: #004d40;
+}
+
+.user-info {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: wheat;
+  padding: 6px 6px;
+  border-radius: 50px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #004d40;
+  transition: transform 0.3s ease;
+}
+
+.user-info img:hover {
+  transform: scale(1.1);
+}
+.user-info span:last-child {
+  font-weight: 600;
+  color: #004d40;
+}
+
+.logout-btn {
+  background: transparent;
+  border: none;
+  color: #555;
+  cursor: pointer;
+  font-size: 18px;
+  margin-left: 10px;
+  transition: color 0.3s;
+}
+
+/* ==== FORM ==== */
+.form-section { 
+  background: white; 
+  margin: 20px auto; 
+  padding: 20px; 
+  width: 90%; 
+  border-radius: 10px; 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+}
+
+.form-group { 
+  margin-bottom: 12px; 
+}
+
+.form-group label { 
+  display: block; 
+  font-weight: 600; 
+  margin-bottom: 5px; 
+}
+
+.form-group input { 
+  width: 100%; 
+  padding: 8px; 
+  border: 1px solid #ccc; 
+  border-radius: 6px; 
+}
+
+.btn { 
+  padding: 10px 15px; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+}
+
+.btn-success { 
+  background: #26a69a; 
+  color: white; 
+}
+
+/* ==== TABLE ==== */
+.department-list { 
+  width: 90%; 
+  margin: 20px auto; 
+  background: white; 
+  padding: 20px; 
+  border-radius: 10px; 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+}
+
+.header-list { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 10px; 
+}
+
+#searchChamCong { 
+  padding: 6px 10px; 
+  border: 1px solid #ccc; 
+  border-radius: 6px; 
+}
+
+/* ==== DARK MODE ==== */
+body.dark-mode { 
+  background: #1e1e1e; 
+  color: #eee; 
+}
+
+body.dark-mode .sidebar { 
+  background: linear-gradient(180deg, #004d40, #00695c); 
+}
+
+body.dark-mode .main-content, 
+body.dark-mode .form-section, 
+body.dark-mode .department-list { 
+  background: #2b2b2b; 
+  color: white; 
+}
+#darkToggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #009688;
+  transition: color 0.3s, transform 0.2s;
+  margin-right: 10px;
+}
+
+#darkToggle:hover {
+  transform: scale(1.2);
+}
+.logout-btn:hover {
+  color: #e11d48;
+}
+button.dt-button {
+  background-color: #26a69a !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 8px 14px !important;
+  font-weight: 500 !important;
+  margin: 5px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+button.dt-button:hover {
+  background-color: #00796b !important;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chấm công & Tính lương - HR Manager</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- jQuery + DataTables -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css" />
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="hiep.css" />
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>HR Manager</h2>
+    <ul>
+      <li><a href="hieu.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="thanh.html"><i class="fa-solid fa-users"></i> Nhân viên</a></li>
+      <li><a href="dat.html"><i class="fa-solid fa-building"></i> Phòng ban</a></li>
+      <li class="active"><a href="hiep.html"><i class="fa-solid fa-clock"></i> Chấm công & Tính lương</a></li>
+      <li><a href="baitaplon.html"><i class="fa-solid fa-file"></i> Báo cáo</a></li>
+    </ul>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <header>
+      <h2><i class="fa-solid fa-clock"></i> Quản lý chấm công & tính lương</h2>
+      <div class="user-info">
+        <button id="darkToggle" class="button-dark">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <img src="https://i.pravatar.cc/150?img=11" alt="Admin" />
+        <span>Admin</span>
+        <button id="logoutBtn" class="logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="content-wrapper">
+      <!-- FORM CHẤM CÔNG -->
+      <div class="form-section">
+        <h3>🕒 Thêm / Cập nhật chấm công</h3>
+        <form id="attendanceForm">
+          <div class="form-group"><label>Mã nhân viên</label><input type="text" id="maNV" required /></div>
+          <div class="form-group"><label>Họ tên</label><input type="text" id="hoTen" required /></div>
+          <div class="form-group"><label>Phòng ban</label><input type="text" id="phongBan" required /></div>
+          <div class="form-group"><label>Chức vụ</label><input type="text" id="chucVu" required /></div>
+          <div class="form-group"><label>Số ngày làm</label><input type="number" id="soNgayLam" required /></div>
+          <div class="form-group"><label>Lương cơ bản</label><input type="number" id="luongCB" required /></div>
+          <div class="form-group"><label>Thưởng</label><input type="number" id="thuong" /></div>
+          <div class="form-group"><label>Phạt</label><input type="number" id="phat" /></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success">Lưu</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- DANH SÁCH CHẤM CÔNG -->
+      <div class="department-list">
+        <div class="header-list">
+          <h3><i class="fa-solid fa-list"></i> Danh sách chấm công</h3>
+          <input type="text" id="searchChamCong" placeholder="Tìm kiếm nhân viên..." />
+        </div>
+
+        <table id="tableChamCong">
+          <thead>
+            <tr>
+              <th>Mã NV</th>
+              <th>Họ tên</th>
+              <th>Phòng ban</th>
+              <th>Chức vụ</th>
+              <th>Ngày làm</th>
+              <th>Lương cơ bản</th>
+              <th>Thưởng</th>
+              <th>Phạt</th>
+              <th>Thành tiền</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="hiep.js"></script>
+</body>
+</html>
